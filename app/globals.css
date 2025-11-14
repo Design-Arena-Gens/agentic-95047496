@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617;
+  --foreground: #f8fafc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Trebuchet MS", "Comic Neue", system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+canvas {
+  image-rendering: optimizeQuality;
+}
+
+.sleigh {
+  position: absolute;
+  top: 18vh;
+  width: 18rem;
+  height: 6rem;
+  opacity: 0.8;
+  filter: drop-shadow(0 8px 18px rgba(248, 250, 252, 0.45));
+}
+
+.sleigh svg {
+  opacity: 0.95;
+}
+
+.glide-left {
+  animation: sleigh-glide-left 22s linear infinite;
+}
+
+.glide-right {
+  top: 26vh;
+  animation: sleigh-glide-right 28s linear infinite;
+}
+
+.glide-diagonal {
+  top: 12vh;
+  animation: sleigh-glide-diagonal 26s linear infinite;
+}
+
+@keyframes sleigh-glide-left {
+  0% {
+    transform: translate3d(120vw, 0, 0) scale(1);
+  }
+  60% {
+    transform: translate3d(-20vw, -4vh, 0) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-40vw, -6vh, 0) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes sleigh-glide-right {
+  0% {
+    transform: translate3d(-40vw, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(40vw, -6vh, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(120vw, -10vh, 0) scale(1.05);
+    opacity: 0.4;
+  }
+}
+
+@keyframes sleigh-glide-diagonal {
+  0% {
+    transform: translate3d(110vw, -10vh, 0) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  65% {
+    transform: translate3d(-20vw, 30vh, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-40vw, 45vh, 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.twinkle {
+  opacity: 1 !important;
+  transform: scale(1.8);
+  box-shadow:
+    0 0 12px rgba(224, 242, 254, 0.8),
+    0 0 20px rgba(135, 206, 235, 0.4);
+}
